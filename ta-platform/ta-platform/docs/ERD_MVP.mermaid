@@ -1,0 +1,131 @@
+erDiagram
+  ROLES ||--o{ USERS : has
+  DEPARTMENTS ||--o{ USERS : employs
+  DEPARTMENTS ||--o{ VACANCIES : owns
+  USERS ||--o{ VACANCIES : creates
+  USERS ||--o{ VACANCY_APPROVALS : decides
+  VACANCIES ||--o{ VACANCY_APPROVALS : requires
+  VACANCIES ||--o{ CANDIDATES : receives
+  CANDIDATES ||--o{ CANDIDATE_PIPELINE_HISTORY : moves_through
+  USERS ||--o{ CANDIDATE_PIPELINE_HISTORY : performs
+  CANDIDATES ||--o{ INTERVIEWS : scheduled_for
+  VACANCIES ||--o{ INTERVIEWS : relates_to
+  USERS ||--o{ INTERVIEWS : conducts
+  INTERVIEWS ||--o{ INTERVIEW_EVALUATIONS : produces
+  USERS ||--o{ INTERVIEW_EVALUATIONS : submits
+  USERS ||--o{ REMINDERS : receives
+  USERS ||--o{ NOTIFICATIONS : receives
+  USERS ||--o{ ACTIVITY_LOGS : triggers
+
+  ROLES {
+    uuid id PK
+    string name
+    string slug
+  }
+  DEPARTMENTS {
+    uuid id PK
+    string name
+    uuid head_user_id FK
+  }
+  USERS {
+    uuid id PK
+    string name
+    string email
+    string password_hash
+    uuid role_id FK
+    uuid department_id FK
+    string phone
+    string status
+    timestamp created_at
+  }
+  VACANCIES {
+    uuid id PK
+    string position
+    uuid department_id FK
+    uuid hiring_manager_id FK
+    uuid created_by FK
+    date target_join_date
+    string priority
+    string employment_type
+    text reason_hiring
+    decimal budget
+    string status
+    timestamp created_at
+  }
+  VACANCY_APPROVALS {
+    uuid id PK
+    uuid vacancy_id FK
+    uuid approver_id FK
+    string role
+    string decision
+    text notes
+    timestamp decided_at
+  }
+  CANDIDATES {
+    uuid id PK
+    uuid vacancy_id FK
+    string name
+    string email
+    string phone
+    string resume_path
+    string source
+    string current_stage
+    timestamp created_at
+  }
+  CANDIDATE_PIPELINE_HISTORY {
+    uuid id PK
+    uuid candidate_id FK
+    string from_stage
+    string to_stage
+    uuid moved_by FK
+    text notes
+    timestamp moved_at
+  }
+  INTERVIEWS {
+    uuid id PK
+    uuid candidate_id FK
+    uuid vacancy_id FK
+    uuid interviewer_id FK
+    string type
+    timestamp scheduled_at
+    string calendar_event_id
+    string status
+  }
+  INTERVIEW_EVALUATIONS {
+    uuid id PK
+    uuid interview_id FK
+    uuid interviewer_id FK
+    int score
+    string recommendation
+    text notes
+    timestamp submitted_at
+  }
+  REMINDERS {
+    uuid id PK
+    string type
+    string reference_type
+    uuid reference_id
+    uuid recipient_id FK
+    string channel
+    timestamp scheduled_at
+    timestamp sent_at
+    string status
+  }
+  NOTIFICATIONS {
+    uuid id PK
+    uuid user_id FK
+    string title
+    string message
+    string type
+    timestamp read_at
+    timestamp created_at
+  }
+  ACTIVITY_LOGS {
+    uuid id PK
+    uuid user_id FK
+    string action
+    string subject_type
+    uuid subject_id
+    text meta
+    timestamp created_at
+  }

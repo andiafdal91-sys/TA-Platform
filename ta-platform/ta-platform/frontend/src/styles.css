@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f5f6f8;
+  color: #1f2430;
+}
+a { color: inherit; }
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 220px;
+  background: #1f2430;
+  color: #fff;
+  padding: 24px 16px;
+  flex-shrink: 0;
+}
+.sidebar h1 { font-size: 16px; margin: 0 0 24px; }
+.sidebar nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #cfd3dc;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.sidebar nav a.active, .sidebar nav a:hover { background: #313749; color: #fff; }
+.content { flex: 1; padding: 32px; }
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.grid { display: grid; gap: 16px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.metric-value { font-size: 28px; font-weight: 600; margin: 4px 0; }
+.metric-label { font-size: 13px; color: #6b7280; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eceef1; }
+.btn {
+  background: #2563eb; color: #fff; border: none; border-radius: 6px;
+  padding: 8px 16px; font-size: 14px; cursor: pointer;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary { background: #e5e7eb; color: #1f2430; }
+input, select, textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px;
+}
+label { font-size: 13px; font-weight: 500; display: block; margin: 12px 0 4px; }
+.kanban { display: flex; gap: 12px; overflow-x: auto; }
+.kanban-col { min-width: 220px; background: #eef0f3; border-radius: 8px; padding: 10px; }
+.kanban-col h3 { font-size: 13px; margin: 0 0 8px; text-transform: capitalize; }
+.kanban-card {
+  background: #fff; border-radius: 6px; padding: 10px; margin-bottom: 8px;
+  font-size: 13px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); cursor: grab;
+}
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px;
+  background: #dbeafe; color: #1d4ed8;
+}
